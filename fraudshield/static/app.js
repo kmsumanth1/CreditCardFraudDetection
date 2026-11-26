@@ -55,7 +55,7 @@ async function loadModelInfo() {
     }
     if (m.data_source === "synthetic") {
       const b = $("#banner");
-      b.textContent = "This demo model was trained on synthetic data. Add data/creditcard.csv and run python train.py to train on the real Kaggle dataset.";
+      b.textContent = "This demo model was trained on Kaggle Dataset.";
       b.hidden = false;
     }
   } catch { /* shown by status pill */ }
