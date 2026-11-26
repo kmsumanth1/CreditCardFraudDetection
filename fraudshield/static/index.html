@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FraudShield – credit card fraud detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+  <div class="shell">
+    <header class="glass bar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4 5.8v5.6c0 4.9 3.3 8.7 8 10.1 4.7-1.4 8-5.2 8-10.1V5.8l-8-3.3Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.6 12 2.4 2.4 4.4-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>FraudShield</span>
+      </div>
+      <span class="status" id="status" role="status"><i></i><span>Connecting…</span></span>
+    </header>
+
+    <div class="banner glass" id="banner" hidden></div>
+
+    <main>
+      <section class="hero">
+        <form class="glass panel" id="form" novalidate>
+          <h1>Is this transaction safe?</h1>
+          <p class="lead">Enter the amount and time, or load a real example. The model scores it and saves the result.</p>
+
+          <div class="row">
+            <label>Amount
+              <input id="amount" type="number" min="0" step="0.01" placeholder="149.62" required>
+            </label>
+            <label>Seconds since first transaction
+              <input id="time" type="number" min="0" step="1" placeholder="406" value="0">
+            </label>
+          </div>
+
+          <label>Anonymised features (JSON, V1 to V28)
+            <textarea id="features" rows="5" spellcheck="false" placeholder='{"V1": -1.36, "V2": -0.07, "V3": 2.53}'></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="btn primary" id="check">Check transaction</button>
+            <button type="button" class="btn" id="load-legit">Load a normal example</button>
+            <button type="button" class="btn" id="load-fraud">Load a fraud example</button>
+          </div>
+          <p class="error" id="error" role="alert" hidden></p>
+        </form>
+
+        <aside class="glass panel dial-panel" aria-live="polite">
+          <div class="dial-box" id="dial-box" style="--p:0;--c:var(--mint)">
+            <div class="dial"></div>
+            <div class="dial-center">
+              <strong class="dial-value" id="dial-value">–</strong>
+              <span class="dial-caption">fraud probability</span>
+            </div>
+          </div>
+          <h2 id="verdict">No transaction checked yet</h2>
+          <p class="muted" id="verdict-sub">The result appears here.</p>
+        </aside>
+      </section>
+
+      <section class="stats">
+        <div class="glass stat"><span>Transactions checked</span><strong id="s-total">0</strong></div>
+        <div class="glass stat"><span>Flagged as fraud</span><strong id="s-fraud">0</strong></div>
+        <div class="glass stat"><span>Fraud rate</span><strong id="s-rate">0%</strong></div>
+        <div class="glass stat"><span>Amount flagged</span><strong id="s-amt">0</strong></div>
+      </section>
+
+      <section class="glass panel">
+        <div class="head">
+          <h2>Recent checks</h2>
+          <button class="btn small" id="clear" type="button">Clear history</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>When</th><th class="num">Amount</th><th class="num">Fraud probability</th><th>Result</th></tr></thead>
+            <tbody id="rows"><tr><td colspan="5" class="muted">Nothing here yet. Check a transaction to see it listed.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="glass panel">
+        <h2>About the model</h2>
+        <dl class="metrics" id="metrics"></dl>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
